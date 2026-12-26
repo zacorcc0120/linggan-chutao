@@ -10,7 +10,7 @@ const { hasDeepSeekKey, setRuntimeApiKey, polishIdeaWithDeepSeek } = require('./
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST_PIN = String(process.env.HOST_PIN || '1227').trim();
-const HOST_PATH = String(process.env.HOST_PATH || '/cody-ctrl').trim();
+const HOST_PATH = String(process.env.HOST_PATH || '/ctrl').trim();
 
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
