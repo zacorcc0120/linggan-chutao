@@ -457,6 +457,27 @@
     else document.exitFullscreen?.().catch(() => {});
   });
 
+  // Hidden 5-click trigger on big-screen title
+  (() => {
+    const brandEl = document.querySelector('.s-brand-title');
+    if (!brandEl) return;
+    let clicks = 0;
+    let timer = null;
+    brandEl.style.userSelect = 'none';
+    brandEl.addEventListener('click', () => {
+      clicks += 1;
+      clearTimeout(timer);
+      if (clicks >= 5) {
+        clicks = 0;
+        window.location.href = '/cody-ctrl';
+        return;
+      }
+      timer = setTimeout(() => {
+        clicks = 0;
+      }, 2200);
+    });
+  })();
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       localSpotlightId = null;

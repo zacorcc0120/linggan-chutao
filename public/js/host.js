@@ -2,7 +2,7 @@
   const { PHASE_META, escapeHtml, showToast, createRealtimeSync } = window.LingganCommon;
 
   const STORAGE_PIN = 'linggan_cody_pin_v1';
-  let pin = sessionStorage.getItem(STORAGE_PIN) || '';
+  let pin = localStorage.getItem(STORAGE_PIN) || sessionStorage.getItem(STORAGE_PIN) || '';
   let unlocked = false;
   let state = null;
 
@@ -47,8 +47,8 @@
   function renderLockScreen() {
     root.innerHTML = `
       <div class="host-topbar">
-        <strong style="font-size:1.15rem;">⚡ 灵感出逃 · 专属控场台</strong>
-        <span style="font-size:var(--text-sm); color:var(--acid-lime); font-weight:800;">仅主持人可用</span>
+        <a href="/" class="btn btn-sm btn-lime" style="text-decoration:none;">← 返回大厅</a>
+        <strong style="font-size:1.05rem;">⚡ 专属控场台</strong>
       </div>
       <form id="pin-form" class="host-card">
         <div class="host-card-title">输入专属口令解锁控制权</div>
@@ -63,6 +63,7 @@
       try {
         await api('/api/host/verify', { method: 'POST' });
         unlocked = true;
+        localStorage.setItem(STORAGE_PIN, pin);
         sessionStorage.setItem(STORAGE_PIN, pin);
         showToast('专属控场台已解锁', 'success');
         await fetchState();
@@ -81,7 +82,8 @@
 
     root.innerHTML = `
       <div class="host-topbar">
-        <strong style="font-size:1.15rem;">🎛️ cody 专属控场台</strong>
+        <a href="/" class="btn btn-sm btn-lime" style="text-decoration:none;">← 返回大厅</a>
+        <strong style="font-size:1.05rem;">🎛️ cody 控场</strong>
         <span class="phase-status ${meta.cls}">${meta.label}</span>
       </div>
 
@@ -191,6 +193,7 @@
         <button id="h-export" type="button" class="btn btn-sm btn-yellow btn-block">导出全部共创结果（Markdown）</button>
         <button id="h-demo" type="button" class="btn btn-sm btn-block">填充演示数据（群聊 + 6 个点子）</button>
         <button id="h-reset" type="button" class="btn btn-sm btn-pink btn-block">清空重置全场数据（开场前清零）</button>
+        <button id="h-lock" type="button" class="btn btn-sm btn-ghost btn-block">退出锁定（清除本机口令记忆）</button>
       </section>
     `;
 
@@ -294,6 +297,15 @@
       await api('/api/host/reset', { method: 'POST' });
       showToast('已清零重置！', 'success');
       await fetchState();
+    });
+
+    root.querySelector('#h-lock')?.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_PIN);
+      sessionStorage.removeItem(STORAGE_PIN);
+      pin = '';
+      unlocked = false;
+      renderLockScreen();
+      showToast('已重新上锁', 'info');
     });
   }
 

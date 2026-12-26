@@ -203,6 +203,26 @@
 
   btnEditProfile.addEventListener('click', () => showOnboarding(true));
 
+  // Hidden 5-tap secret entry on "灵感出逃" title -> jumps to private host remote
+  (() => {
+    const brandEl = document.getElementById('m-brand-trigger');
+    if (!brandEl) return;
+    let taps = 0;
+    let resetTimer = null;
+    brandEl.addEventListener('click', () => {
+      taps += 1;
+      clearTimeout(resetTimer);
+      if (taps >= 5) {
+        taps = 0;
+        window.location.href = '/cody-ctrl';
+        return;
+      }
+      resetTimer = setTimeout(() => {
+        taps = 0;
+      }, 2200);
+    });
+  })();
+
   btnHeaderPlaza.addEventListener('click', () => {
     viewingPlazaInCollect = !viewingPlazaInCollect;
     renderHeaderControls();
