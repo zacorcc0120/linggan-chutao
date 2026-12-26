@@ -229,6 +229,7 @@ app.post('/api/host/chat', requireHost, (req, res) => {
   try {
     const msg = store.addChatMessage({
       text: req.body?.text,
+      hostName: req.body?.hostName,
       isHost: true
     });
     store.broadcast('update', {

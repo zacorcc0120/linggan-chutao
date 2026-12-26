@@ -2,7 +2,12 @@
   const { PHASE_META, escapeHtml, showToast, createRealtimeSync } = window.LingganCommon;
 
   const STORAGE_PIN = 'linggan_cody_pin_v1';
+  const STORAGE_HOST_NAME = 'linggan_host_name_v1';
+  const HOST_ROSTER = ['cody', 'Kakaluoter1014'];
+
   let pin = localStorage.getItem(STORAGE_PIN) || sessionStorage.getItem(STORAGE_PIN) || '';
+  let currentHost = localStorage.getItem(STORAGE_HOST_NAME) || 'cody';
+  if (!HOST_ROSTER.includes(currentHost)) currentHost = 'cody';
   let unlocked = false;
   let state = null;
 
@@ -83,9 +88,22 @@
     root.innerHTML = `
       <div class="host-topbar">
         <a href="/" class="btn btn-sm btn-lime" style="text-decoration:none;">← 返回大厅</a>
-        <strong style="font-size:1.05rem;">🎛️ cody 控场</strong>
+        <strong style="font-size:1.05rem;">🎛️ 双主持控场</strong>
         <span class="phase-status ${meta.cls}">${meta.label}</span>
       </div>
+
+      <section class="host-card">
+        <div class="host-card-title">当前操作主持人（本机记住身份）</div>
+        <div class="segmented" role="tablist" aria-label="选择主持人身份">
+          ${HOST_ROSTER.map(
+            (name) =>
+              `<button type="button" class="segmented-item" role="tab" aria-selected="${currentHost === name}" data-host-name="${escapeHtml(name)}">🎤 ${escapeHtml(name)}</button>`
+          ).join('')}
+        </div>
+        <button id="h-btn-my-turn" type="button" class="btn btn-sm btn-yellow btn-block">
+          一键同步大屏与手机：${escapeHtml(currentHost)} 正在进行分享汇报...
+        </button>
+      </section>
 
       <section class="host-card">
         <div class="host-stats-grid">
@@ -135,7 +153,7 @@
           <button id="h-btn-stage" type="button" class="btn btn-sm btn-lime">更新</button>
         </div>
         <div style="display:flex; gap:8px; padding-top:6px; border-top:1.5px dashed rgba(17,17,17,0.18);">
-          <input id="h-host-msg" class="input" style="flex:1;" placeholder="以 cody（主持）发高亮群聊提问..." />
+          <input id="h-host-msg" class="input" style="flex:1;" placeholder="以 ${escapeHtml(currentHost)}（主持）发高亮群聊提问..." />
           <button id="h-btn-chat" type="button" class="btn btn-sm btn-yellow">发送</button>
         </div>
       </section>
@@ -197,6 +215,31 @@
       </section>
     `;
 
+    root.querySelectorAll('[data-host-name]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentHost = btn.dataset.hostName;
+        localStorage.setItem(STORAGE_HOST_NAME, currentHost);
+        showToast(`已切换主持人身份：${currentHost}`, 'success', 1600);
+        renderConsole();
+      });
+    });
+
+    root.querySelector('#h-btn-my-turn')?.addEventListener('click', async () => {
+      try {
+        await api('/api/host/stage', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: `${currentHost} 正在进行分享汇报...`,
+            subtitle: '听讲的同时，随时在下方聊天广场回复互动、提问或刷表情上大屏'
+          })
+        });
+        showToast(`已同步：${currentHost} 正在进行分享汇报`, 'success');
+        await fetchState();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
+
     root.querySelectorAll('[data-phase]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
@@ -232,8 +275,8 @@
       const text = inp.value.trim();
       if (!text) return;
       inp.value = '';
-      await api('/api/host/chat', { method: 'POST', body: JSON.stringify({ text }) });
-      showToast('主持提问已发送！', 'success');
+      await api('/api/host/chat', { method: 'POST', body: JSON.stringify({ text, hostName: currentHost }) });
+      showToast(`${currentHost} 主持提问已发送！`, 'success');
       await fetchState();
     });
 
