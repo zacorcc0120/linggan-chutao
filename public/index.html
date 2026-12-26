@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>灵感出逃 · 雁山区线下AI沙龙</title>
+  <link rel="stylesheet" href="/styles/theme.css" />
+  <link rel="stylesheet" href="/styles/mobile.css" />
+</head>
+<body>
+  <div id="app" class="mobile-shell">
+    <!-- Entry Onboarding View -->
+    <section id="view-onboard" class="onboard-wrap hidden">
+      <div class="poster-banner">
+        <div id="onboard-art"></div>
+        <h1 class="poster-main-title">灵感出逃</h1>
+        <div id="onboard-squiggle"></div>
+        <p class="poster-sub"><span class="hl-lime">雁山区线下AI沙龙分享会</span></p>
+        <p class="poster-meta-line">12月27日 · 桂林雁山智慧谷</p>
+      </div>
+
+      <form id="onboard-form" class="onboard-card" autocomplete="off">
+        <div class="field">
+          <label class="field-label" for="input-name">先报个名号</label>
+          <input
+            id="input-name"
+            class="input"
+            type="text"
+            maxlength="16"
+            placeholder="输入昵称（如：阿林、Echo）"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <span class="field-label">挑个头像</span>
+          <div id="avatar-grid" class="avatar-grid" role="radiogroup" aria-label="头像选择"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">你的标签（选填）</span>
+          <div id="role-picks" class="role-picks" role="radiogroup" aria-label="身份标签"></div>
+        </div>
+
+        <button id="btn-join" type="submit" class="btn btn-lime btn-block">
+          加入今天这场分享会 →
+        </button>
+      </form>
+    </section>
+
+    <!-- Main Mobile App Shell -->
+    <div id="view-workspace" class="m-workspace hidden">
+      <!-- Slim Top Bar -->
+      <header class="m-header">
+        <span class="m-brand-title"><span class="hl-lime">灵感出逃</span></span>
+        <div class="m-header-right">
+          <button id="btn-header-plaza" type="button" class="btn btn-sm hidden">广场 (0)</button>
+          <button id="btn-header-chat" type="button" class="btn btn-sm hidden" aria-label="打开聊天广场">群聊</button>
+          <button id="btn-edit-profile" type="button" class="avatar-pill-btn" title="修改昵称">
+            <span id="m-user-avatar">⚡</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Whole-Event Live Progress Bar -->
+      <div id="m-agenda-wrap"></div>
+
+      <!-- Countdown Strip (only when active) -->
+      <div id="m-timer-bar" class="m-timer-bar hidden">
+        <span>本轮倒计时</span>
+        <span id="m-timer-value">03:00</span>
+      </div>
+
+      <!-- Stage Panes -->
+      <main id="m-stage-root" class="m-stage-root"></main>
+    </div>
+
+    <!-- Sticky Bottom Chat Input Bar (Visible in Sharing Phase) -->
+    <div id="chat-composer" class="chat-composer hidden">
+      <div class="chat-composer-inner">
+        <div class="react-strip" aria-label="快捷互动表情">
+          <button type="button" class="react-chip" data-react="🔥">🔥 酷</button>
+          <button type="button" class="react-chip" data-react="👏">👏 鼓掌</button>
+          <button type="button" class="react-chip" data-react="🤯">🤯 悟了</button>
+          <button type="button" class="react-chip" data-react="❤️">❤️ 喜欢</button>
+          <button type="button" class="react-chip" data-react="😂">😂 哈哈</button>
+        </div>
+        <form id="chat-form" class="chat-input-row" autocomplete="off">
+          <input id="chat-input" class="input chat-input" type="text" maxlength="200" placeholder="回复 cody 或在广场聊几句..." />
+          <button id="chat-send-btn" type="submit" class="btn btn-lime btn-sm">发送</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Voting Dock (Visible in Vote / PK Phases) -->
+    <div id="vote-dock" class="vote-dock hidden">
+      <div class="vote-dock-inner">
+        <div id="dock-slots" class="ticket-slots"></div>
+        <div id="dock-copy" class="vote-dock-copy"></div>
+      </div>
+    </div>
+
+    <!-- Floating Chat Sheet (When user opens chat during collect/vote/reveal) -->
+    <div id="chat-sheet-backdrop" class="sheet-backdrop hidden">
+      <div class="chat-sheet" role="dialog" aria-modal="true" aria-label="现场聊天广场">
+        <div class="sheet-head">
+          <strong>💬 现场聊天广场</strong>
+          <button id="btn-close-chat-sheet" type="button" class="btn btn-sm btn-lime">收起</button>
+        </div>
+        <div id="sheet-chat-feed" class="sheet-chat-feed"></div>
+        <form id="sheet-chat-form" class="sheet-chat-form" autocomplete="off">
+          <input id="sheet-chat-input" class="input chat-input" type="text" maxlength="200" placeholder="发条消息到聊天广场..." />
+          <button type="submit" class="btn btn-lime btn-sm">发送</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/mobile.js"></script>
+</body>
+</html>

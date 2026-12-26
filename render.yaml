@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: linggan-chutao
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: HOST_PIN
+        value: "1227"
+      - key: HOST_PATH
+        value: "/cody-ctrl"
+      - key: DEEPSEEK_API_KEY
+        sync: false

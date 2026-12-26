@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵感出逃 · 雁山区线下AI沙龙现场大屏</title>
+  <link rel="stylesheet" href="/styles/theme.css" />
+  <link rel="stylesheet" href="/styles/screen.css" />
+</head>
+<body>
+  <div class="screen-shell">
+    <!-- Pure Public Projector Masthead (Zero Host Controls / Zero QR) -->
+    <header class="s-header">
+      <div class="s-brand">
+        <span class="s-brand-title"><span class="hl-lime">灵感出逃</span></span>
+        <span class="s-brand-sub">雁山区线下AI沙龙分享会 · 12.27 桂林雁山智慧谷</span>
+      </div>
+
+      <div class="s-status-center">
+        <span id="s-phase-pill" class="phase-status phase-sharing">分享互动中</span>
+        <div class="s-stats-inline">
+          <span>入场 <strong id="stat-users" class="s-stat-num">0</strong></span>
+          <span>灵感 <strong id="stat-ideas" class="s-stat-num">0</strong></span>
+          <span>已投 <strong id="stat-voters" class="s-stat-num">0</strong></span>
+        </div>
+        <span id="s-timer-pill" class="s-timer-pill hidden">03:00</span>
+      </div>
+
+      <div class="s-actions">
+        <button id="btn-fullscreen" type="button" class="btn btn-sm">全屏</button>
+      </div>
+    </header>
+
+    <!-- Main Full-Width Dynamic Stage -->
+    <main id="s-stage" class="s-stage"></main>
+  </div>
+
+  <!-- Spotlight Full-Screen Idea Pitch Modal -->
+  <div id="spotlight-backdrop" class="modal-backdrop hidden">
+    <div id="spotlight-modal" class="spotlight-modal" role="dialog" aria-modal="true" aria-label="灵感方案放大展示"></div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/screen.js"></script>
+</body>
+</html>

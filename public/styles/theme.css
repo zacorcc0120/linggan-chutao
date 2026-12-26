@@ -1,0 +1,526 @@
+:root {
+  /* Poster-extracted Palette: 灵感出逃 · 雁山区线下AI沙龙 */
+  --bg-paper: #f7f7f2;
+  --surface: #ffffff;
+  --surface-tint: #f0f0e8;
+  --ink: #111111;
+  --ink-muted: #4a4a46;
+  --ink-soft: #666660;
+
+  --acid-lime: #b6ff2e;
+  --neon-green: #2bf24b;
+  --hot-pink: #ff2e93;
+  --soft-pink: #ff87c6;
+  --cobalt: #1e56f5;
+  --sky: #11a3ff;
+  --yellow: #fff024;
+
+  /* Borders & Pop Shadows */
+  --border-ink: 2px solid var(--ink);
+  --border-heavy: 3px solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 5px 5px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
+
+  /* Typography — Zero external CDN blocking in China */
+  --font-display: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Hiragino Sans GB', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* 3-step Body Scale Discipline */
+  --text-lg: 1.125rem;
+  --text-base: 0.95rem;
+  --text-sm: 0.8125rem;
+
+  /* Radii & Motion */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --ease-pop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(rgba(17, 17, 17, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Signature Poster Title Lockup */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.brand-slant {
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+
+.hl-lime {
+  background: linear-gradient(180deg, transparent 42%, var(--acid-lime) 42%, var(--acid-lime) 94%, transparent 94%);
+  padding: 0 4px;
+}
+
+.hl-yellow {
+  background: linear-gradient(180deg, transparent 46%, var(--yellow) 46%, var(--yellow) 95%, transparent 95%);
+  padding: 0 4px;
+}
+
+.hl-pink {
+  background: var(--hot-pink);
+  color: #ffffff;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+/* Interactive Neo-Brutalist Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-base);
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms var(--ease-pop), box-shadow 150ms var(--ease-pop), background-color 150ms var(--ease-pop);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-lime {
+  background: var(--acid-lime);
+  color: var(--ink);
+}
+
+.btn-pink {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+.btn-blue {
+  background: var(--cobalt);
+  color: #ffffff;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: var(--acid-lime);
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-tint);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: var(--text-sm);
+  border-radius: 10px;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Form Controls */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.field-hint {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--ink);
+  outline: none;
+  transition: box-shadow 150ms var(--ease-pop), border-color 150ms var(--ease-pop);
+}
+
+.input:focus,
+.textarea:focus {
+  box-shadow: 4px 4px 0 var(--acid-lime), 4px 4px 0 2px var(--ink);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+/* Segmented Tabs (Non-button selection control) */
+.segmented {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented-item {
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: var(--text-base);
+  font-weight: 800;
+  color: var(--ink-muted);
+  transition: background-color 150ms var(--ease-pop), color 150ms var(--ease-pop);
+}
+
+.segmented-item[aria-selected='true'] {
+  background: var(--ink);
+  color: var(--acid-lime);
+}
+
+/* Accent Color Coding for Idea Cards */
+.accent-lime { --card-accent: var(--acid-lime); --card-accent-ink: var(--ink); }
+.accent-pink { --card-accent: var(--hot-pink); --card-accent-ink: #ffffff; }
+.accent-blue { --card-accent: var(--cobalt); --card-accent-ink: #ffffff; }
+.accent-yellow { --card-accent: var(--yellow); --card-accent-ink: var(--ink); }
+.accent-cyan { --card-accent: var(--sky); --card-accent-ink: #ffffff; }
+
+/* Phase Semantic Pill */
+.phase-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: var(--border-ink);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.phase-sharing { background: var(--sky); color: #ffffff; }
+.phase-collect { background: var(--acid-lime); color: var(--ink); }
+.phase-vote { background: var(--hot-pink); color: #ffffff; }
+.phase-pk { background: var(--cobalt); color: #ffffff; }
+.phase-reveal { background: var(--yellow); color: var(--ink); }
+
+/* Whole-Event Progress Bar */
+.agenda-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: var(--border-ink);
+}
+
+.agenda-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.agenda-dot {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: var(--surface);
+}
+
+.agenda-node.is-done {
+  color: var(--ink);
+}
+
+.agenda-node.is-done .agenda-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--acid-lime);
+}
+
+.agenda-node.is-now {
+  color: var(--ink);
+}
+
+.agenda-node.is-now .agenda-dot {
+  background: var(--acid-lime);
+  border-color: var(--ink);
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.agenda-line {
+  flex: 1;
+  height: 2px;
+  background: rgba(17, 17, 17, 0.16);
+  min-width: 8px;
+}
+
+.agenda-line.is-done {
+  background: var(--ink);
+}
+
+/* Floating Live Reactions Layer */
+.reaction-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1600;
+  overflow: hidden;
+}
+
+.float-reaction {
+  position: absolute;
+  bottom: 96px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 3px 3px 0 var(--ink);
+  animation: floatUp 2.1s var(--ease-pop) forwards;
+}
+
+.float-reaction-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.float-reaction-name {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--ink);
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-210px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-290px) scale(0.92);
+  }
+}
+
+/* Toast Notification — Positioned cleanly below sticky header */
+.toast-container {
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(92vw, 400px);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .toast-container {
+    top: 80px;
+    left: auto;
+    right: 28px;
+    transform: none;
+    width: 360px;
+  }
+}
+
+.toast {
+  padding: 12px 16px;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  animation: toastIn 220ms var(--ease-pop);
+  pointer-events: auto;
+}
+
+.toast.toast-success {
+  background: var(--acid-lime);
+  color: var(--ink);
+}
+
+.toast.toast-error {
+  background: var(--hot-pink);
+  color: #ffffff;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Confetti Overlay Canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1500;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 650ms linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

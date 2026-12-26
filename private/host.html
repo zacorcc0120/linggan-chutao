@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>灵感出逃 · 主持专属遥控台</title>
+  <link rel="stylesheet" href="/styles/theme.css" />
+  <style>
+    .host-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .host-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border: var(--border-heavy);
+      border-radius: var(--radius-lg);
+      background: var(--ink);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+    .host-card {
+      padding: 18px 16px;
+      border: var(--border-ink);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .host-card-title {
+      font-size: var(--text-base);
+      font-weight: 900;
+    }
+    .host-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .host-stat-box {
+      padding: 10px 6px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--bg-paper);
+    }
+    .host-stat-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--cobalt);
+      line-height: 1.1;
+    }
+    .host-stat-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .preset-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .preset-chip {
+      padding: 6px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--bg-paper);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .preset-chip:active, .preset-chip:hover {
+      background: var(--acid-lime);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+    .toggle-row input[type='checkbox'] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--hot-pink);
+    }
+    .idea-ctrl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .idea-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1.5px solid rgba(17, 17, 17, 0.2);
+      border-radius: 10px;
+      background: var(--bg-paper);
+      font-size: var(--text-sm);
+    }
+  </style>
+</head>
+<body>
+  <div id="host-app" class="host-shell"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

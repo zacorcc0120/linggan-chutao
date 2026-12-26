@@ -1,0 +1,16 @@
+{
+  "name": "linggan-chutao",
+  "version": "1.0.0",
+  "description": "灵感出逃 · 雁山区线下AI沙龙分享会 — 全场互动进度、聊天广场、灵感提取与投票系统",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
