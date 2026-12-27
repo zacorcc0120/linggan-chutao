@@ -65,6 +65,7 @@
   const viewWorkspace = document.getElementById('view-workspace');
   const onboardForm = document.getElementById('onboard-form');
   const inputName = document.getElementById('input-name');
+  const inputContact = document.getElementById('input-contact');
   const avatarGrid = document.getElementById('avatar-grid');
   const rolePicks = document.getElementById('role-picks');
   const btnJoin = document.getElementById('btn-join');
@@ -152,11 +153,13 @@
     viewOnboard.classList.remove('hidden');
     if (prefill && profile) {
       inputName.value = profile.name || '';
+      if (inputContact) inputContact.value = profile.contact || '';
       selectedAvatar = profile.avatar || selectedAvatar;
       selectedRole = profile.tag || '';
-      btnJoin.textContent = '保存并返回 →';
+      btnJoin.textContent = '保存签到信息并返回 →';
     } else {
-      btnJoin.textContent = '加入今天这场分享会 →';
+      if (profile?.name && !inputName.value) inputName.value = profile.name;
+      btnJoin.textContent = '立即签到，进入现场 →';
     }
     renderOnboardingSelectors();
   }
@@ -172,8 +175,15 @@
   onboardForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = inputName.value.trim();
+    const contact = inputContact ? inputContact.value.trim() : '';
     if (!name) {
-      showToast('先填一个昵称再进场吧', 'error');
+      showToast('请先输入你的名字再签到', 'error');
+      inputName.focus();
+      return;
+    }
+    if (!contact) {
+      showToast('请填写手机号或微信号完成签到', 'error');
+      inputContact?.focus();
       return;
     }
     btnJoin.disabled = true;
@@ -183,6 +193,7 @@
         body: JSON.stringify({
           userId: userId || undefined,
           name,
+          contact,
           avatar: selectedAvatar,
           tag: selectedRole
         })
@@ -193,7 +204,7 @@
       localStorage.setItem(STORAGE_PROFILE, JSON.stringify(profile));
       showWorkspace();
       await fetchState(true);
-      showToast(`欢迎入场，${profile.name}！`, 'success');
+      showToast(`签到成功！欢迎来到灵感出逃，${profile.name}`, 'success');
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
@@ -203,24 +214,27 @@
 
   btnEditProfile.addEventListener('click', () => showOnboarding(true));
 
-  // Hidden 5-tap secret entry on "灵感出逃" title -> jumps to private host remote
+  // Hidden 5-tap secret entry on "灵感出逃" title (works on both check-in screen & workspace)
   (() => {
-    const brandEl = document.getElementById('m-brand-trigger');
-    if (!brandEl) return;
-    let taps = 0;
-    let resetTimer = null;
-    brandEl.addEventListener('click', () => {
-      taps += 1;
-      clearTimeout(resetTimer);
-      if (taps >= 5) {
-        taps = 0;
-        window.location.href = '/cody-ctrl';
-        return;
-      }
-      resetTimer = setTimeout(() => {
-        taps = 0;
-      }, 2200);
-    });
+    function attachSecretEntry(el) {
+      if (!el) return;
+      let taps = 0;
+      let resetTimer = null;
+      el.addEventListener('click', () => {
+        taps += 1;
+        clearTimeout(resetTimer);
+        if (taps >= 5) {
+          taps = 0;
+          window.location.href = '/cody-ctrl';
+          return;
+        }
+        resetTimer = setTimeout(() => {
+          taps = 0;
+        }, 2200);
+      });
+    }
+    attachSecretEntry(document.getElementById('m-brand-trigger'));
+    attachSecretEntry(document.getElementById('onboard-brand-trigger'));
   })();
 
   btnHeaderPlaza.addEventListener('click', () => {
@@ -284,13 +298,14 @@
       state = next;
       lastPhase = state.phase;
 
-      // Quietly re-register if host reset the session
-      if (profile && userId && state.me && !state.me.profile) {
+      // Quietly re-register if host reset the session (only when user already completed check-in with contact)
+      if (profile && profile.contact && userId && state.me && !state.me.profile) {
         const rejoined = await api('/api/join', {
           method: 'POST',
           body: JSON.stringify({
             userId,
             name: profile.name,
+            contact: profile.contact,
             avatar: profile.avatar,
             tag: profile.tag
           })
@@ -298,7 +313,7 @@
         if (rejoined?.participant) return fetchState(true);
       }
 
-      if (!profile || !userId) {
+      if (!profile || !userId || !profile.contact) {
         showOnboarding(false);
         return;
       }
@@ -1112,7 +1127,7 @@
   initStaticArt();
   setInterval(updateTimerDisplay, 1000);
 
-  if (profile && userId) {
+  if (profile && userId && profile.contact) {
     showWorkspace();
   } else {
     showOnboarding(false);

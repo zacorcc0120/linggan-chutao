@@ -1,5 +1,5 @@
 (() => {
-  const { PHASE_META, escapeHtml, showToast, createRealtimeSync } = window.LingganCommon;
+  const { PHASE_META, escapeHtml, showToast, formatTime, createRealtimeSync } = window.LingganCommon;
 
   const STORAGE_PIN = 'linggan_cody_pin_v1';
   const STORAGE_HOST_NAME = 'linggan_host_name_v1';
@@ -198,7 +198,39 @@
       </section>
 
       <section class="host-card">
-        <div class="host-card-title">5. 规则与工具箱</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div class="host-card-title">5. 签到名单（已签到 ${state.participants.length} 人）</div>
+          <button id="h-export-checkin" type="button" class="btn btn-sm btn-lime">导出签到表 CSV</button>
+        </div>
+        <div class="idea-ctrl-list">
+          ${
+            state.participants.length === 0
+              ? '<span class="field-hint">暂时还没有人扫码签到</span>'
+              : state.participants
+                  .map(
+                    (u, idx) => `
+                    <div class="idea-ctrl-row" style="align-items:flex-start;">
+                      <div style="min-width:0; flex:1;">
+                        <div style="font-weight:900;">
+                          ${state.participants.length - idx}. ${escapeHtml(u.avatar || '⚡')} ${escapeHtml(u.name)}
+                          ${u.tag ? `<span style="color:var(--ink-muted); font-weight:700;">· ${escapeHtml(u.tag)}</span>` : ''}
+                        </div>
+                        <div style="font-size:var(--text-sm); color:var(--cobalt); font-weight:800; margin-top:2px; word-break:break-all;">
+                          联系方式：${escapeHtml(u.contact || '未填')}
+                        </div>
+                      </div>
+                      <span style="font-size:0.78rem; color:var(--ink-muted); font-weight:700; flex-shrink:0;">
+                        ${formatTime(u.joinedAt)}
+                      </span>
+                    </div>`
+                  )
+                  .join('')
+          }
+        </div>
+      </section>
+
+      <section class="host-card">
+        <div class="host-card-title">6. 规则与工具箱</div>
         <label class="toggle-row">
           <span>投票中隐藏实时票数（保留悬念）</span>
           <input id="h-hide-votes" type="checkbox" ${state.settings.hideVoteCountsWhileVoting ? 'checked' : ''} />
@@ -323,6 +355,10 @@
     root.querySelector('#h-self-vote')?.addEventListener('change', async (e) => {
       await api('/api/host/settings', { method: 'POST', body: JSON.stringify({ allowSelfVote: e.target.checked }) });
       await fetchState();
+    });
+
+    root.querySelector('#h-export-checkin')?.addEventListener('click', () => {
+      window.open(`/api/host/checkin-export?pin=${encodeURIComponent(pin)}`, '_blank');
     });
 
     root.querySelector('#h-export')?.addEventListener('click', () => {

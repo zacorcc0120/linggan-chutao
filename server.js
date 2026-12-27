@@ -298,6 +298,14 @@ app.get('/api/host/export', requireHost, (req, res) => {
   res.send(md);
 });
 
+app.get('/api/host/checkin-export', requireHost, (req, res) => {
+  const csv = store.exportCheckinCsv();
+  const filename = encodeURIComponent('灵感出逃-签到名单.csv');
+  res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${filename}`);
+  res.send(csv);
+});
+
 app.listen(PORT, '0.0.0.0', () => {
   const lanIp = getLanIp();
   console.log('');

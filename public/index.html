@@ -9,27 +9,45 @@
 </head>
 <body>
   <div id="app" class="mobile-shell">
-    <!-- Entry Onboarding View -->
+    <!-- Entry Check-in View (Preserves Main Visual) -->
     <section id="view-onboard" class="onboard-wrap hidden">
       <div class="poster-banner">
         <div id="onboard-art"></div>
-        <h1 class="poster-main-title">灵感出逃</h1>
+        <h1 id="onboard-brand-trigger" class="poster-main-title" style="user-select:none; -webkit-user-select:none;">灵感出逃</h1>
         <div id="onboard-squiggle"></div>
         <p class="poster-sub"><span class="hl-lime">雁山区线下AI沙龙分享会</span></p>
-        <p class="poster-meta-line">12月27日 · 桂林雁山智慧谷</p>
+        <p class="poster-meta-line">12月27日 3:00-6:00 PM · 桂林雁山智慧谷</p>
       </div>
 
       <form id="onboard-form" class="onboard-card" autocomplete="off">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <h2 style="font-size:var(--text-lg); font-weight:900;">现场签到</h2>
+          <span style="font-size:var(--text-sm); font-weight:800; color:var(--ink-muted);">签到后进入互动现场</span>
+        </div>
+
         <div class="field">
-          <label class="field-label" for="input-name">先报个名号</label>
+          <label class="field-label" for="input-name">你的名字 / 昵称</label>
           <input
             id="input-name"
             class="input"
             type="text"
             maxlength="16"
-            placeholder="输入昵称（如：阿林、Echo）"
+            placeholder="输入你的名字或常用昵称（如：阿林、Echo）"
             required
           />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="input-contact">联系方式（手机号 / 微信号）</label>
+          <input
+            id="input-contact"
+            class="input"
+            type="text"
+            maxlength="40"
+            placeholder="输入手机号或微信号（仅主办方签到留存）"
+            required
+          />
+          <span class="field-hint">仅主办方后台可见，不会展示给其他参与者</span>
         </div>
 
         <div class="field">
@@ -43,7 +61,7 @@
         </div>
 
         <button id="btn-join" type="submit" class="btn btn-lime btn-block">
-          加入今天这场分享会 →
+          立即签到，进入现场 →
         </button>
       </form>
     </section>
